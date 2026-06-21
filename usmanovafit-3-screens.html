@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Повтор экранов — usmanovafit.gymteam.ru (тестовое задание)</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+
+<!--
+  Тестовое задание: повтор 3 экранов лендинга usmanovafit.gymteam.ru
+  Цвета сняты по пикселям с присланных скриншотов. Тексты — с тех же скриншотов.
+
+  ФОТО: страница готова сама подхватить реальные фотографии с сайта.
+  Сохрани картинки с usmanovafit.gymteam.ru (ПКМ -> "Сохранить изображение как")
+  и положи рядом с этим файлом в папку /img/ со следующими именами:
+
+    img/hero.jpg        — фото с дамбеллом из hero-блока (портрет ~3:4)
+    img/trust-1.jpg      — первое фото из карусели доверия (зал, ~4:5)
+    img/trust-2.jpg      — второе фото из карусели доверия (пляж, ~4:5)
+    img/card-1.jpg .. img/card-6.jpg — фото 6 карточек программ (портрет ~3:4),
+                          по порядку: Метод Усмановой, Стройности, Упругая попа 1.0,
+                          Упругая попа 2.0, Плоский живот, Жиросжигающий
+    img/social-1.jpg .. img/social-3.jpg — сторис учениц (квадрат)
+
+  Если файлов нет — показываются аккуратные плейсхолдеры, вёрстка не ломается.
+-->
+
+<style>
+  :root{
+    --pink:#F66297;
+    --pink-soft:#F796B5;
+    --pink-pale:#FDE1EB;
+    --pink-pale-2:#FFF1F6;
+    --ink:#15152B;
+    --slate:#4B5573;
+    --slate-light:#8A90A8;
+    --bg-white:#FFFFFF;
+    --bg-grey:#F3F3F3;
+    --line:#E7E7EC;
+    --shadow:0 10px 30px rgba(20,20,45,0.07);
+    --radius-lg:20px;
+    --radius-md:14px;
+    --font:'Nunito', -apple-system, sans-serif;
+  }
+  *,*::before,*::after{ box-sizing:border-box; }
+  body{
+    margin:0;
+    font-family:var(--font);
+    color:var(--ink);
+    background:var(--bg-white);
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  img,svg{ max-width:100%; display:block; }
+  button{ font-family:inherit; }
+  :focus-visible{ outline:3px solid var(--pink-soft); outline-offset:2px; }
+
+  .wrap{ max-width:1100px; margin:0 auto; padding:0 24px; }
+  .wrap-narrow{ max-width:720px; margin:0 auto; padding:0 24px; }
+  .screen-tag{
+    text-align:center;
+    font-size:0.68rem;
+    font-weight:800;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    color:var(--slate-light);
+    margin:0 0 6px;
+  }
+
+  .pill-btn{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    background:var(--pink);
+    color:#fff;
+    font-family:var(--font);
+    font-weight:800;
+    font-size:0.82rem;
+    letter-spacing:0.03em;
+    text-transform:uppercase;
+    border:none;
+    border-radius:999px;
+    padding:16px 34px;
+    cursor:pointer;
+    transition:transform 0.15s ease, background 0.15s ease;
+    box-shadow:0 8px 20px rgba(246,98,151,0.35);
+  }
+  .pill-btn:hover{ background:#F14E89; transform:translateY(-1px); }
+  .pill-btn.small{ padding:11px 24px; font-size:0.74rem; box-shadow:none; }
+  .pill-btn.block{ width:100%; }
+  .pill-btn.ghost-block{
+    width:100%;
+    box-shadow:none;
+  }
+
+  /* ===== photo-slot (real photo ready, graceful fallback) ===== */
+  .photo-slot{
+    position:relative;
+    overflow:hidden;
+    background:var(--ph-grad, linear-gradient(160deg,#FFE3EE,#F8A8C6));
+  }
+  .photo-slot img{
+    position:absolute; inset:0;
+    width:100%; height:100%;
+    object-fit:cover;
+  }
+  .photo-fallback{
+    position:absolute; inset:0;
+    display:flex; align-items:center; justify-content:center;
+    flex-direction:column; gap:8px;
+  }
+  .photo-slot.has-photo .photo-fallback{ display:none; }
+  .photo-fallback svg{ width:32%; }
+  .photo-fallback .ph-label{
+    font-size:0.58rem;
+    font-weight:800;
+    letter-spacing:0.04em;
+    text-transform:uppercase;
+    color:rgba(255,255,255,0.92);
+    background:rgba(0,0,0,0.14);
+    padding:3px 9px;
+    border-radius:999px;
+  }
+
+  /* ============ SCREEN 1 — HERO + TRUST ============ */
+  .hero{ padding:56px 0 0; }
+  .hero-grid{
+    display:grid;
+    grid-template-columns:1.05fr 0.95fr;
+    gap:40px;
+    align-items:start;
+  }
+  @media (max-width:880px){
+    .hero-grid{ grid-template-columns:1fr; gap:32px; }
+    .hero-visual{ order:-1; max-width:320px; margin:0 auto; }
+  }
+  .hero h1{
+    margin:0;
+    font-weight:900;
+    font-size:clamp(1.55rem, 3.4vw, 2.05rem);
+    line-height:1.18;
+    color:var(--pink);
+    text-transform:uppercase;
+  }
+  .hero .sub{
+    margin:18px 0 0;
+    font-weight:700;
+    font-size:1.18rem;
+    color:var(--pink-soft);
+    line-height:1.45;
+  }
+  .hero .lead{
+    margin:22px 0 0;
+    font-weight:600;
+    font-size:0.98rem;
+    line-height:1.6;
+    color:var(--slate);
+    max-width:46ch;
+  }
+  .hero .cta-row{ margin-top:30px; }
+  .hero .fineprint{ margin:14px 0 0; font-size:0.76rem; color:var(--pink-soft); font-weight:700; }
+
+  .hero-visual{
+    --ph-grad:linear-gradient(160deg,#FFE3EE 0%,#FFC9DE 45%,#F8A8C6 100%);
+    aspect-ratio:3/4;
+    border-radius:28px;
+  }
+  .hero-visual .ph-corner{
+    position:absolute; top:14px; left:14px; z-index:2;
+    background:rgba(255,255,255,0.75);
+    color:var(--pink);
+    font-size:0.65rem; font-weight:800; letter-spacing:0.04em; text-transform:uppercase;
+    padding:6px 12px; border-radius:999px;
+  }
+  .hero-visual.has-photo .ph-corner{ display:none; }
+
+  .trust{ padding:56px 0 64px; }
+  .trust-head{ text-align:center; max-width:680px; margin:0 auto 28px; }
+  .trust-head h2{
+    margin:0; font-size:1.5rem; font-weight:800; color:var(--ink); line-height:1.4;
+  }
+  .trust-head h2 .accent{ color:var(--pink); }
+  .trust-head p{ margin:14px 0 0; color:var(--slate); font-size:0.95rem; line-height:1.6; }
+
+  .trust-card{
+    max-width:680px; margin:0 auto;
+    background:#fff; border-radius:var(--radius-lg);
+    box-shadow:var(--shadow); padding:26px;
+  }
+  .trust-list{ list-style:none; margin:0 0 22px; padding:0; display:flex; flex-direction:column; gap:13px; }
+  .trust-list li{ display:flex; gap:10px; align-items:flex-start; font-size:0.9rem; color:var(--slate); line-height:1.5; }
+  .trust-list svg{ flex:0 0 16px; width:16px; margin-top:3px; color:var(--pink); }
+  .trust-list b{ color:var(--ink); }
+
+  .carousel{ position:relative; border-radius:var(--radius-md); overflow:hidden; aspect-ratio:16/10; }
+  .carousel-track{ position:relative; width:100%; height:100%; }
+  .carousel-slide{
+    position:absolute; inset:0;
+    opacity:0; transition:opacity .35s ease;
+    --ph-grad:linear-gradient(160deg,#E9D7FF,#C9B6FF);
+  }
+  .carousel-slide.active{ opacity:1; }
+  .carousel-dots{ display:flex; gap:6px; justify-content:center; margin-top:12px; }
+  .carousel-dots button{
+    width:22px; height:4px; border-radius:4px; border:none;
+    background:var(--line); cursor:pointer; padding:0;
+    transition:background .2s ease, width .2s ease;
+  }
+  .carousel-dots button.active{ background:var(--pink); width:34px; }
+
+  .trust-cta{ text-align:center; margin-top:24px; }
+
+  /* ============ SCREEN 2 — WORKOUT CARDS ============ */
+  .workouts{ background:var(--bg-grey); padding:60px 0 70px; }
+  .section-title{ text-align:center; font-weight:800; font-size:1.55rem; color:var(--ink); margin:0 0 28px; }
+  .card-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:16px;
+    max-width:920px;
+    margin:0 auto;
+  }
+  @media (max-width:720px){ .card-grid{ grid-template-columns:1fr; } }
+
+  .w-card{
+    display:flex; gap:16px;
+    background:#fff; border-radius:var(--radius-lg);
+    padding:14px; box-shadow:var(--shadow);
+    border:2px solid transparent;
+  }
+  .w-card.featured{ border-color:var(--pink); }
+  .badge{
+    display:inline-block; align-self:flex-start;
+    background:var(--pink-pale); color:var(--pink);
+    font-size:0.6rem; font-weight:800; letter-spacing:0.05em; text-transform:uppercase;
+    padding:4px 9px; border-radius:999px; margin-bottom:6px;
+  }
+  .w-thumb{
+    flex:0 0 96px; width:96px; height:128px;
+    border-radius:var(--radius-md);
+  }
+  .w-thumb .photo-fallback svg{ width:46%; }
+  .w-body{ flex:1; min-width:0; display:flex; flex-direction:column; padding-top:2px; }
+  .w-body .tag{ font-size:0.7rem; font-weight:800; color:var(--pink-soft); text-transform:uppercase; letter-spacing:0.03em; }
+  .w-body h3{ margin:5px 0 5px; font-size:1rem; font-weight:800; color:var(--ink); }
+  .w-body p{ margin:0 0 12px; font-size:0.81rem; line-height:1.48; color:var(--slate); flex:1; }
+  .w-body p b{ color:var(--ink); }
+  .w-body .pill-btn{ align-self:flex-start; }
+
+  /* ============ SCREEN 3 — STATS + FAQ ============ */
+  .stats-section{ padding:64px 0 0; }
+  .stats-head{ text-align:center; margin-bottom:26px; }
+  .stats-head .num{ color:var(--pink); font-weight:900; }
+  .stats-head h2{ margin:0; font-size:1.4rem; font-weight:800; color:var(--ink); }
+
+  .stats-card{
+    max-width:680px; margin:0 auto; background:#fff; border-radius:var(--radius-lg);
+    box-shadow:var(--shadow); padding:26px;
+  }
+  .stats-list{ list-style:none; margin:0 0 18px; padding:0; display:flex; flex-direction:column; gap:12px; }
+  .stats-list li{ display:flex; gap:10px; font-size:0.9rem; color:var(--slate); line-height:1.5; }
+  .stats-list .dot{ flex:0 0 8px; width:8px; height:8px; border-radius:50%; background:var(--pink); margin-top:7px; }
+  .stats-list b{ color:var(--ink); }
+
+  .live-box{
+    background:var(--bg-grey); border-radius:var(--radius-md);
+    padding:16px 18px; margin-bottom:22px;
+  }
+  .live-box .row{ display:flex; align-items:center; gap:8px; font-size:0.84rem; color:var(--slate); font-weight:700; }
+  .live-dot{ width:8px; height:8px; border-radius:50%; background:#38C172; animation:pulse 1.6s infinite; flex:0 0 8px; }
+  @keyframes pulse{ 0%,100%{ opacity:1; } 50%{ opacity:0.35; } }
+  .live-box .count{ font-size:2.1rem; font-weight:900; color:var(--ink); margin-top:6px; }
+
+  .story-row{ display:grid; grid-template-columns:repeat(3,1fr); gap:10px; }
+  .story-slot{ aspect-ratio:1/1.05; border-radius:var(--radius-md); }
+  .story-slot .photo-fallback svg{ width:38%; }
+
+  .contact-box{
+    max-width:680px; margin:48px auto 0; text-align:center;
+    background:var(--pink-pale-2); border-radius:var(--radius-lg); padding:28px 24px;
+  }
+  .contact-box p{ margin:0 0 16px; color:var(--slate); font-size:0.92rem; }
+  .contact-icons{ display:flex; gap:14px; justify-content:center; }
+  .contact-icons a{
+    width:46px; height:46px; border-radius:50%; background:#fff;
+    display:flex; align-items:center; justify-content:center;
+    box-shadow:var(--shadow); transition:transform .15s ease;
+  }
+  .contact-icons a:hover{ transform:translateY(-2px); }
+  .contact-icons svg{ width:20px; height:20px; }
+
+  .faq-section{ padding:54px 0 50px; }
+  .faq-list{ border-top:1px solid var(--line); max-width:720px; margin:0 auto; }
+  .faq-item{ border-bottom:1px solid var(--line); }
+  .faq-q{
+    width:100%; background:none; border:none; text-align:left;
+    padding:20px 4px; display:flex; justify-content:space-between; align-items:center; gap:18px;
+    cursor:pointer; color:var(--ink); font-weight:700; font-size:0.96rem;
+  }
+  .faq-q .plus{ flex:0 0 22px; width:22px; height:22px; border-radius:50%; background:var(--pink-pale); position:relative; }
+  .faq-q .plus::before,.faq-q .plus::after{ content:''; position:absolute; background:var(--pink); transition:transform .2s ease, opacity .2s ease; }
+  .faq-q .plus::before{ top:50%; left:25%; right:25%; height:2px; transform:translateY(-50%); }
+  .faq-q .plus::after{ left:50%; top:25%; bottom:25%; width:2px; transform:translateX(-50%); }
+  .faq-item.open .faq-q .plus::after{ opacity:0; transform:translateX(-50%) rotate(90deg); }
+  .faq-a{ max-height:0; overflow:hidden; transition:max-height .25s ease; }
+  .faq-a p{ margin:0 4px 20px; font-size:0.88rem; line-height:1.6; color:var(--slate); max-width:60ch; }
+
+  .clone-footer{ margin-top:42px; padding-top:22px; border-top:1px solid var(--line); text-align:center; max-width:720px; margin-left:auto; margin-right:auto; }
+  .clone-footer p{ font-size:0.74rem; color:var(--slate-light); margin:0; }
+
+  /* ============ MODAL ============ */
+  .modal-backdrop{ position:fixed; inset:0; background:rgba(21,21,43,0.45); display:none; align-items:center; justify-content:center; padding:20px; z-index:100; }
+  .modal-backdrop.open{ display:flex; }
+  .modal{ background:#fff; border-radius:var(--radius-lg); max-width:420px; width:100%; padding:28px 26px; position:relative; max-height:88vh; overflow:auto; }
+  .modal-close{ position:absolute; top:16px; right:16px; width:32px; height:32px; border-radius:50%; border:none; background:var(--bg-grey); color:var(--ink); font-size:1.1rem; cursor:pointer; line-height:1; }
+  .modal .tag{ font-size:0.72rem; font-weight:800; color:var(--pink-soft); text-transform:uppercase; }
+  .modal h3{ margin:8px 0 10px; font-size:1.25rem; color:var(--ink); }
+  .modal p{ font-size:0.9rem; line-height:1.6; color:var(--slate); margin:0 0 18px; }
+  .modal-success{ display:none; background:var(--pink-pale-2); border-radius:var(--radius-md); padding:14px 16px; font-size:0.86rem; color:var(--pink); font-weight:700; margin-top:14px; }
+  .modal-success.show{ display:block; }
+</style>
+</head>
+<body>
+
+<!-- ============ ЭКРАН 1 — HERO + ДОВЕРИЕ ============ -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <h1>Приведите тело в форму с чемпионкой Катей Усмановой</h1>
+      <p class="sub">без диет, голода и запретов<br>с пользой для здоровья</p>
+      <p class="lead">Похудеть, подтянуть попу и живот, набрать форму в зале, восстановиться после родов — тренировки и питание под вашу цель.</p>
+      <div class="cta-row"><button class="pill-btn" id="heroCta">Выбрать программу</button></div>
+      <p class="fineprint">Для корректной работы сайта отключите VPN</p>
+    </div>
+    <div class="hero-visual photo-slot">
+      <span class="ph-corner">фото — img/68.png</span>
+      <img data-src="img/68.png" alt="Катя Усманова с гантелей">
+      <div class="photo-fallback">
+        <svg viewBox="0 0 200 260" aria-hidden="true">
+          <ellipse cx="100" cy="248" rx="58" ry="8" fill="#00000014"/>
+          <circle cx="100" cy="56" r="30" fill="#ffffff" opacity="0.85"/>
+          <path d="M62 248 C 58 170, 64 110, 100 100 C 136 110, 142 170, 138 248 Z" fill="#ffffff" opacity="0.85"/>
+          <rect x="34" y="120" width="20" height="70" rx="10" fill="#ffffff" opacity="0.7" transform="rotate(-18 44 155)"/>
+          <rect x="146" y="120" width="20" height="70" rx="10" fill="#ffffff" opacity="0.7" transform="rotate(18 156 155)"/>
+          <rect x="20" y="142" width="26" height="14" rx="4" fill="#F66297" transform="rotate(-18 33 149)"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="trust">
+  <div class="wrap-narrow">
+    <div class="trust-head">
+      <h2>Доверьте своё тело чемпионке фитнес-бикини и тренеру <span class="accent">Кате Усмановой</span></h2>
+      <p>С 2015 года создаёт топовые тренировки для идеальных ягодиц, плоского живота и стройности без жёстких диет. Уже более 580 000+ участниц тренируются с Катей, ведь она:</p>
+    </div>
+
+    <div class="trust-card">
+      <ul class="trust-list">
+        <li><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.6-10-9.3C.4 8 2 4.5 5.5 4c2-.3 3.6.6 4.5 2 .9-1.4 2.5-2.3 4.5-2 3.5.5 5.1 4 3.5 7.7C19.5 16.4 12 21 12 21z"/></svg><span><b>Вице-чемпионка мира</b> и чемпионка России по фитнес-бикини</span></li>
+        <li><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.6-10-9.3C.4 8 2 4.5 5.5 4c2-.3 3.6.6 4.5 2 .9-1.4 2.5-2.3 4.5-2 3.5.5 5.1 4 3.5 7.7C19.5 16.4 12 21 12 21z"/></svg><span><b>Профессиональный фитнес-тренер</b> с опытом более 15 лет</span></li>
+        <li><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.6-10-9.3C.4 8 2 4.5 5.5 4c2-.3 3.6.6 4.5 2 .9-1.4 2.5-2.3 4.5-2 3.5.5 5.1 4 3.5 7.7C19.5 16.4 12 21 12 21z"/></svg><span><b>Мама 2-х детей.</b> Всего за 100 дней после первых родов похудела на 20 кг и вернулась в прежнюю форму</span></li>
+        <li><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.6-10-9.3C.4 8 2 4.5 5.5 4c2-.3 3.6.6 4.5 2 .9-1.4 2.5-2.3 4.5-2 3.5.5 5.1 4 3.5 7.7C19.5 16.4 12 21 12 21z"/></svg><span><b>Автор первых в России</b> масштабных марафонов стройности</span></li>
+      </ul>
+
+      <div class="carousel" id="trustCarousel">
+        <div class="carousel-track">
+          <div class="carousel-slide active photo-slot">
+            <img data-src="img/trust-1.png" alt="Тренировка в зале">
+            <div class="photo-fallback"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3.5"/></svg><span class="ph-label">img/trust-1.jpg</span></div>
+          </div>
+          <div class="carousel-slide photo-slot" style="--ph-grad:linear-gradient(160deg,#FFD2E2,#FF9FC2);">
+            <img data-src="img/trust-2.png" alt="Фото на пляже">
+            <div class="photo-fallback"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3.5"/></svg><span class="ph-label">img/trust-2.jpg</span></div>
+          </div>
+        </div>
+        <div class="carousel-dots" id="trustDots"></div>
+      </div>
+
+      <div class="trust-cta"><button class="pill-btn ghost-block" id="trustCta" style="background:var(--pink-pale);color:var(--pink);box-shadow:none;">Вернуть форму</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ЭКРАН 2 — ТРЕНИРОВКИ ДОМА ============ -->
+<section class="workouts" id="workouts">
+  <div class="wrap">
+    <h2 class="section-title">Тренировки дома</h2>
+    <div class="card-grid">
+
+      <div class="w-card featured">
+        <div class="w-thumb photo-slot" style="--ph-grad:linear-gradient(160deg,#E9D7FF,#C9B6FF);">
+          <img data-src="img/card-1.jpg" alt="Метод Усмановой">
+          <div class="photo-fallback"><svg viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="1.6"><path d="M6 7v10M18 7v10M2 9v6M22 9v6M6 12h12"/></svg></div>
+        </div>
+        <div class="w-body">
+          <span class="badge">Флагман</span>
+          <h3>Метод Усмановой</h3>
+          <p>Освойте технику и втянитесь в регулярные тренировки — <b>без травм и через силу</b>. Первая программа, с которой начинают все ученицы Кати.</p>
+          <button class="pill-btn small" data-modal="m1">Подробнее</button>
+        </div>
+      </div>
+
+      <div class="w-card">
+        <div class="w-thumb photo-slot" style="--ph-grad:linear-gradient(160deg,#FFE0C7,#FFC79E);">
+          <img data-src="img/card-2.jpg" alt="Стройности">
+          <div class="photo-fallback"><svg viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="1.6"><path d="M12 2v20M5 8l7-6 7 6M5 16l7 6 7-6"/></svg></div>
+        </div>
+        <div class="w-body">
+          <span class="tag">Марафон</span>
+          <h3>Стройности</h3>
+          <p>Первый видимый результат за <b>21 день</b> — уходит первый отёк, появляется тонус и лёгкость. Для тех, кто стартует с нуля.</p>
+          <button class="pill-btn small" data-modal="m2">Подробнее</button>
+        </div>
+      </div>
+
+      <div class="w-card">
+        <div class="w-thumb photo-slot" style="--ph-grad:linear-gradient(160deg,#FFD2E2,#FF9FC2);">
+          <img data-src="img/card-3.jpg" alt="Упругая попа 1.0">
+          <div class="photo-fallback"><svg viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div>
+        </div>
+        <div class="w-body">
+          <span class="tag">Марафон</span>
+          <h3>Упругая попа 1.0</h3>
+          <p>Первый объём и подтянутость ягодиц — с <b>собственным весом</b>. Для тех, кто впервые целенаправленно работает над попой.</p>
+          <button class="pill-btn small" data-modal="m3">Подробнее</button>
+        </div>
+      </div>
+
+      <div class="w-card">
+        <div class="w-thumb photo-slot" style="--ph-grad:linear-gradient(160deg,#2B2230,#4A3A55);">
+          <img data-src="img/card-4.jpg" alt="Упругая попа 2.0">
+          <div class="photo-fallback"><svg viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="1.6"><path d="M4 13a8 8 0 0 1 16 0M4 13l-1 7h18l-1-7"/></svg></div>
+        </div>
+        <div class="w-body">
+          <span class="tag">Марафон</span>
+          <h3>Упругая попа 2.0</h3>
+          <p>Плотные, упругие ягодицы — <b>следующий уровень</b> после 1.0. С резинками и утяжелителями, для подготовленных.</p>
+          <button class="pill-btn small" data-modal="m4">Подробнее</button>
+        </div>
+      </div>
+
+      <div class="w-card">
+        <div class="w-thumb photo-slot" style="--ph-grad:linear-gradient(160deg,#FFC9D9,#F98FAE);">
+          <img data-src="img/card-5.jpg" alt="Плоский живот">
+          <div class="photo-fallback"><svg viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="1.6"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8 12h8"/></svg></div>
+        </div>
+        <div class="w-body">
+          <span class="tag">Марафон</span>
+          <h3>Плоский живот</h3>
+          <p>Убрать выпирающий живот, который <b>не уходит даже после похудения</b>. Тренировки на глубокие мышцы пресса.</p>
+          <button class="pill-btn small" data-modal="m5">Подробнее</button>
+        </div>
+      </div>
+
+      <div class="w-card">
+        <div class="w-thumb photo-slot" style="--ph-grad:linear-gradient(160deg,#3A2E22,#6E4F2E);">
+          <img data-src="img/card-6.jpg" alt="Жиросжигающий">
+          <div class="photo-fallback"><svg viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="1.6"><path d="M12 2c2 4-1 5-1 8a4 4 0 0 0 8 0c0-2-1-3-1-3 1 4-2 6-2 6s2-6-4-11z"/></svg></div>
+        </div>
+        <div class="w-body">
+          <span class="tag">Курс</span>
+          <h3>Жиросжигающий</h3>
+          <p>Сжечь жир и проявить рельеф — за <b>6 недель</b>. Для тех, кто уже тренировался с гантелями, по схеме интервальных нагрузок.</p>
+          <button class="pill-btn small" data-modal="m6">Подробнее</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ ЭКРАН 3 — СОЦДОКАЗАТЕЛЬСТВО + FAQ ============ -->
+<section class="stats-section">
+  <div class="wrap-narrow">
+    <div class="stats-head">
+      <h2><span class="num">580 000</span> девушек уже тренируются с Катей</h2>
+    </div>
+
+    <div class="stats-card">
+      <ul class="stats-list">
+        <li><span class="dot"></span><span>Первые видимые результаты уже на <b>6-й день</b> тренировок</span></li>
+        <li><span class="dot"></span><span>В среднем ученицы теряют <b>4–6 кг</b> за первый месяц</span></li>
+      </ul>
+
+      <div class="live-box">
+        <div class="row"><span class="live-dot"></span> Тренируются прямо сейчас</div>
+        <div class="count" id="liveCount">0</div>
+      </div>
+
+      <div class="story-row">
+        <div class="story-slot photo-slot" style="--ph-grad:linear-gradient(160deg,#FFE3EE,#F8A8C6);">
+          <img data-src="img/social-1.jpg" alt="Ученица">
+          <div class="photo-fallback"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3"/></svg></div>
+        </div>
+        <div class="story-slot photo-slot" style="--ph-grad:linear-gradient(160deg,#E9D7FF,#C9B6FF);">
+          <img data-src="img/social-2.jpg" alt="Ученица">
+          <div class="photo-fallback"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3"/></svg></div>
+        </div>
+        <div class="story-slot photo-slot" style="--ph-grad:linear-gradient(160deg,#FFD2E2,#FF9FC2);">
+          <img data-src="img/social-3.jpg" alt="Ученица">
+          <div class="photo-fallback"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3"/></svg></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="contact-box">
+      <p>Не знаете, с чего начать? Напишите нам и подберём программу под вашу цель и уровень — это бесплатно и быстро.</p>
+      <div class="contact-icons">
+        <a href="https://t.me" target="_blank" rel="noopener" aria-label="Telegram"><svg viewBox="0 0 24 24" fill="#2AABEE"><path d="M21.9 4.3 2.6 11.7c-1.3.5-1.3 1.2-.2 1.5l4.9 1.5 1.9 5.8c.2.6.4.8.9.8.5 0 .7-.2 1-.5l2.4-2.3 4.9 3.6c.9.5 1.5.2 1.8-.8l3.2-15.2c.4-1.3-.4-1.8-1.4-1.8Z"/></svg></a>
+        <a href="https://vk.com" target="_blank" rel="noopener" aria-label="VK"><svg viewBox="0 0 24 24" fill="#4C75A3"><path d="M13.2 17.4c-5.2 0-8.4-3.6-8.5-9.5h2.9c.1 4.2 1.9 6 3.4 6.4V7.9h2.7v3.8c1.4-.2 2.9-1.8 3.4-3.8h2.7c-.4 2.4-2.1 4.1-3.4 4.8 1.3.6 3.2 2 4 4.7h-3c-.6-1.9-2-3.4-4-3.6v3.6h-.2Z"/></svg></a>
+        <a href="mailto:hello@example.com" aria-label="E-mail"><svg viewBox="0 0 24 24" fill="none" stroke="#F66297" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="faq-section">
+  <div class="wrap-narrow">
+    <h2 class="section-title">Отвечаем на вопросы</h2>
+    <div class="faq-list" id="faqList">
+
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">Подойдёт ли мне программа, если я никогда не тренировалась?<span class="plus"></span></button>
+        <div class="faq-a"><p>Да. Программа «Метод Усмановой» — это первая ступень, с которой стартуют все ученицы Кати, в том числе с нулевой подготовкой: техника объясняется с азов, нагрузка наращивается постепенно.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">Сколько времени в день нужно на тренировки?<span class="plus"></span></button>
+        <div class="faq-a"><p>В среднем 30–40 минут, 3–4 раза в неделю. Точный объём зависит от выбранной программы и вашего текущего уровня.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">Можно ли тренироваться дома? Нужно ли оборудование?<span class="plus"></span></button>
+        <div class="faq-a"><p>Да, раздел «Тренировки дома» рассчитан на занятия без зала. Часть программ идёт с собственным весом, часть — с гантелями или резинками, это указано в описании каждой программы.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">Можно ли оплатить в рассрочку?<span class="plus"></span></button>
+        <div class="faq-a"><p>Да, рассрочка доступна на большинство программ при оформлении заказа — варианты появятся на странице оплаты.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">Я живу не в России. Смогу заниматься?<span class="plus"></span></button>
+        <div class="faq-a"><p>Да, программы доступны из любой страны — нужен только доступ в интернет. Для корректной работы сайта рекомендуем отключить VPN.</p></div>
+      </div>
+
+    </div>
+
+    <div class="clone-footer"><p>Реплика верстки для тестового задания · оригинал — usmanovafit.gymteam.ru</p></div>
+  </div>
+</section>
+
+<!-- ============ MODAL ============ -->
+<div class="modal-backdrop" id="modalBackdrop">
+  <div class="modal">
+    <button class="modal-close" id="modalClose" aria-label="Закрыть">×</button>
+    <span class="tag" id="modalTag">Метод Усмановой</span>
+    <h3 id="modalTitle">Метод Усмановой</h3>
+    <p id="modalText"></p>
+    <button class="pill-btn block" id="modalCta">Записаться на программу</button>
+    <div class="modal-success" id="modalSuccess">Заявка отправлена — доступ откроется в личном кабинете в течение 5 минут.</div>
+  </div>
+</div>
+
+<script>
+  // ---- graceful real-photo loader ----
+  document.querySelectorAll('.photo-slot img[data-src]').forEach(function(img){
+    img.addEventListener('load', function(){ img.closest('.photo-slot').classList.add('has-photo'); });
+    img.addEventListener('error', function(){ img.remove(); });
+    img.src = img.getAttribute('data-src');
+  });
+
+  // ---- hero CTA scroll ----
+  document.getElementById('heroCta').addEventListener('click', function(){
+    document.getElementById('workouts').scrollIntoView({ behavior:'smooth', block:'start' });
+  });
+  document.getElementById('trustCta').addEventListener('click', function(){
+    document.getElementById('workouts').scrollIntoView({ behavior:'smooth', block:'start' });
+  });
+
+  // ---- trust carousel ----
+  (function(){
+    var slides = document.querySelectorAll('#trustCarousel .carousel-slide');
+    var dotsWrap = document.getElementById('trustDots');
+    var idx = 0, timer;
+    slides.forEach(function(_, i){
+      var d = document.createElement('button');
+      if(i===0) d.classList.add('active');
+      d.setAttribute('aria-label', 'Слайд ' + (i+1));
+      d.addEventListener('click', function(){ goTo(i); restart(); });
+      dotsWrap.appendChild(d);
+    });
+    function goTo(i){
+      slides[idx].classList.remove('active');
+      dotsWrap.children[idx].classList.remove('active');
+      idx = i;
+      slides[idx].classList.add('active');
+      dotsWrap.children[idx].classList.add('active');
+    }
+    function restart(){
+      clearInterval(timer);
+      timer = setInterval(function(){ goTo((idx+1) % slides.length); }, 4000);
+    }
+    restart();
+  })();
+
+  // ---- live counter (counts up on scroll into view, then gently flickers) ----
+  (function(){
+    var el = document.getElementById('liveCount');
+    var target = 3400 + Math.floor(Math.random()*500); // 3400-3899, varies per load like a real live counter
+    var done = false;
+    function animateCount(){
+      if(done) return;
+      done = true;
+      var start = performance.now(), dur = 1200;
+      function tick(now){
+        var p = Math.min(1, (now-start)/dur);
+        el.textContent = Math.floor(target * (1 - Math.pow(1-p,3))).toLocaleString('ru-RU');
+        if(p < 1) requestAnimationFrame(tick);
+        else {
+          el.textContent = target.toLocaleString('ru-RU');
+          setInterval(function(){
+            target += Math.floor(Math.random()*7) - 3;
+            el.textContent = target.toLocaleString('ru-RU');
+          }, 2600);
+        }
+      }
+      requestAnimationFrame(tick);
+    }
+    if('IntersectionObserver' in window){
+      var io = new IntersectionObserver(function(entries){
+        entries.forEach(function(e){ if(e.isIntersecting) animateCount(); });
+      }, { threshold:0.4 });
+      io.observe(el);
+      setTimeout(animateCount, 4000); // safety net for hash-links / fast scrollers
+    } else { animateCount(); }
+  })();
+
+  // ---- workout modal ----
+  var cardData = {
+    m1: { tag:'Метод Усмановой', title:'Метод Усмановой', text:'Освойте технику и втянитесь в регулярные тренировки — без травм и через силу. Первая программа, с которой начинают все ученицы Кати. Длительность: 4 недели, формат: видео-уроки + чек-листы техники.' },
+    m2: { tag:'Марафон', title:'Стройности', text:'Первый видимый результат за 21 день — уходит первый отёк, появляется тонус и лёгкость. Для тех, кто стартует с нуля. Длительность: 21 день, формат: ежедневные короткие тренировки.' },
+    m3: { tag:'Марафон', title:'Упругая попа 1.0', text:'Первый объём и подтянутость ягодиц — с собственным весом. Для тех, кто впервые целенаправленно работает над попой. Длительность: 4 недели, оборудование не требуется.' },
+    m4: { tag:'Марафон', title:'Упругая попа 2.0', text:'Плотные, упругие ягодицы — следующий уровень после 1.0. С резинками и утяжелителями, для подготовленных. Длительность: 4 недели.' },
+    m5: { tag:'Марафон', title:'Плоский живот', text:'Убрать выпирающий живот, который не уходит даже после похудения. Тренировки на глубокие мышцы пресса, которые отвечают за плоский живот — а не за «кубики». Длительность: 4 недели.' },
+    m6: { tag:'Курс', title:'Жиросжигающий', text:'Сжечь жир и проявить рельеф — за 6 недель. Для тех, кто уже тренировался с гантелями, по схеме интервальных нагрузок. Длительность: 6 недель.' }
+  };
+  var backdrop = document.getElementById('modalBackdrop');
+  var modalTag = document.getElementById('modalTag');
+  var modalTitle = document.getElementById('modalTitle');
+  var modalText = document.getElementById('modalText');
+  var modalSuccess = document.getElementById('modalSuccess');
+  var modalCta = document.getElementById('modalCta');
+
+  document.querySelectorAll('[data-modal]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var data = cardData[btn.getAttribute('data-modal')];
+      modalTag.textContent = data.tag;
+      modalTitle.textContent = data.title;
+      modalText.textContent = data.text;
+      modalSuccess.classList.remove('show');
+      modalCta.style.display = '';
+      backdrop.classList.add('open');
+    });
+  });
+  function closeModal(){ backdrop.classList.remove('open'); }
+  document.getElementById('modalClose').addEventListener('click', closeModal);
+  backdrop.addEventListener('click', function(e){ if(e.target === backdrop) closeModal(); });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') closeModal(); });
+  modalCta.addEventListener('click', function(){
+    modalSuccess.classList.add('show');
+    modalCta.style.display = 'none';
+  });
+
+  // ---- FAQ accordion ----
+  document.querySelectorAll('.faq-item').forEach(function(item){
+    var q = item.querySelector('.faq-q');
+    var a = item.querySelector('.faq-a');
+    q.addEventListener('click', function(){
+      var isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item.open').forEach(function(openItem){
+        if(openItem !== item){
+          openItem.classList.remove('open');
+          openItem.querySelector('.faq-q').setAttribute('aria-expanded','false');
+          openItem.querySelector('.faq-a').style.maxHeight = null;
+        }
+      });
+      if(isOpen){
+        item.classList.remove('open');
+        q.setAttribute('aria-expanded','false');
+        a.style.maxHeight = null;
+      } else {
+        item.classList.add('open');
+        q.setAttribute('aria-expanded','true');
+        a.style.maxHeight = a.scrollHeight + 'px';
+      }
+    });
+  });
+</script>
+
+</body>
+</html>
